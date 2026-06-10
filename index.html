@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mercedes McAndrew — New Balance MADE · Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF9F6;--ink:#16140F;--red:#C8102E;--grey:#6E6C66;--grey-light:#9C998F;
+    --card:#F1EFEA;--line:#DBD8D0;
+    --display:"Anton",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+
+  .preview-bar{background:var(--ink);color:var(--paper);text-align:center;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .preview-bar b{color:#fff}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .topnav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav-inner{max-width:1040px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:54px;gap:18px}
+  .nav-brand{display:flex;align-items:center;white-space:nowrap}
+  .nb-logo{height:26px;width:auto;display:block;mix-blend-mode:multiply}
+  .nb-fallback{display:none;font-family:var(--display);font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+  .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);text-decoration:none;padding:7px 11px;border-radius:2px;white-space:nowrap;transition:all .15s}
+  .nav-links a:hover{color:var(--ink);background:var(--card)}
+  .nav-links a.active{color:var(--paper);background:var(--ink)}
+
+  header.hero{padding:60px 0 40px;border-bottom:2px solid var(--ink)}
+  .hero .eyebrow{margin-bottom:18px}
+  .hero h1{font-family:var(--display);font-size:clamp(46px,9vw,104px);line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+  .hero h1 .red{color:var(--red)}
+  .roleline{margin-top:22px;font-size:clamp(16px,2.4vw,21px);font-weight:600;max-width:640px}
+  .thesis{margin-top:14px;color:var(--grey);font-size:15px;max-width:600px}
+  .contact{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:12.5px}
+  .contact a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .contact a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .contact a:hover{color:var(--red)}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--ink)}
+  .metric{padding:26px 18px 24px;border-right:1px solid var(--line)}
+  .metric:last-child{border-right:none}
+  .metric .val{font-family:var(--display);font-size:34px;line-height:1;letter-spacing:.01em}
+  .metric .lab{font-size:12.5px;font-weight:600;margin-top:8px}
+  .metric .ctx{font-size:11px;color:var(--grey-light);margin-top:4px;line-height:1.4}
+
+  .section{padding:60px 0 10px;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--red);font-weight:700}
+  .sec-head h2{font-family:var(--display);font-size:clamp(26px,4vw,40px);text-transform:uppercase;letter-spacing:.01em}
+  .sec-sub{color:var(--grey);font-size:14px;margin-bottom:30px;max-width:660px}
+
+  /* GTM fit — master / detail */
+  .fit-wrap{display:grid;grid-template-columns:minmax(240px,330px) 1fr;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .fit-list{border-right:1px solid var(--line)}
+  .fit-row{width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:15px 16px 15px 13px;cursor:pointer;display:flex;gap:11px;align-items:flex-start;font-family:var(--body);transition:background .15s}
+  .fit-row:last-child{border-bottom:none}
+  .fit-row .idx{font-family:var(--mono);font-size:11px;color:var(--grey-light);padding-top:2px}
+  .fit-row .cat{font-size:14px;font-weight:600;flex:1;line-height:1.35}
+  .fit-row:hover:not(.active){background:var(--card)}
+  .fit-row.active{background:var(--ink);color:var(--paper);border-left-color:var(--red)}
+  .fit-row.active .idx{color:var(--red)}
+  .fit-detail{padding:30px 30px 34px}
+  .headline{font-size:18px;font-weight:700;margin-bottom:16px;max-width:640px;line-height:1.4}
+  .jdtext{font-size:13px;color:var(--grey);font-style:italic;border-left:2px solid var(--line);padding-left:12px;margin-bottom:20px;max-width:640px}
+  .ev{display:flex;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+  .ev:last-child{border-bottom:1px dashed var(--line)}
+  .ev-role{flex:none;width:150px}
+  .ev-role b{display:block;font-size:13px;font-weight:700}
+  .ev-role span{font-family:var(--mono);font-size:10.5px;color:var(--grey-light)}
+  .ev-detail{font-size:13.5px;color:#3a382f}
+
+  /* framework — clickable bucket line + detail */
+  .fw-tabs-wrap{overflow-x:auto;scrollbar-width:none;border:2px solid var(--ink);border-bottom:none}
+  .fw-tabs-wrap::-webkit-scrollbar{display:none}
+  .fw-tabs{display:flex;min-width:640px}
+  .fw-tab{flex:1;background:var(--paper);border:none;border-right:1px solid var(--line);padding:14px 12px;cursor:pointer;text-align:left;font-family:var(--body);transition:background .15s;display:flex;flex-direction:column;gap:7px}
+  .fw-tab:last-child{border-right:none}
+  .fw-tab:hover:not(.active){background:var(--card)}
+  .fw-tab.active{background:var(--ink);color:var(--paper)}
+  .fw-tab .tnum{font-family:var(--display);font-size:24px;line-height:1;color:var(--red)}
+  .fw-tab .tname{font-size:11.5px;font-weight:600;line-height:1.25}
+  .fw-tab .tverb{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-light)}
+  .fw-detail{border:2px solid var(--ink);padding:28px 26px}
+  .fw-detail h3{font-size:20px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+  .fw-detail h3 .verb{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase}
+  .fw-detail .summ{font-size:14px;color:var(--grey);margin:8px 0 18px;max-width:720px}
+  .acts{list-style:none;margin:0 0 18px}
+  .acts li{font-size:13px;color:#3a382f;padding:4px 0 4px 16px;position:relative;max-width:720px}
+  .acts li::before{content:"–";position:absolute;left:0;color:var(--red);font-weight:700}
+  .io{display:flex;flex-direction:column;gap:16px;margin-bottom:4px}
+  .io-group{min-width:0}
+  .io-lab{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey-light);display:block;margin-bottom:7px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-family:var(--mono);font-size:10.5px;padding:3px 8px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:#444}
+  .chip.tool{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .gate{font-size:12px;color:var(--grey-light);margin-top:6px;font-style:italic;max-width:720px;padding-top:14px;border-top:1px dashed var(--line)}
+  .gate::before{content:"▸ ";color:var(--red);font-style:normal}
+
+  /* campaigns */
+  .legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin-bottom:26px}
+  .legend span{font-family:var(--mono);font-size:10.5px;color:var(--grey);display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.08em}
+  .legend i{width:9px;height:9px;border-radius:2px}
+  .camp{border-top:1px solid var(--line);padding:22px 0}
+  .camp:last-child{border-bottom:1px solid var(--line)}
+  .camp-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+  .camp-name{font-size:17px;font-weight:700}
+  .camp-co{font-family:var(--mono);font-size:11px;color:var(--grey-light)}
+  .camp-out{font-family:var(--mono);font-size:12px;color:var(--red);font-weight:700;margin-top:4px}
+  .mix-bar{display:flex;gap:2px;height:9px;border-radius:3px;overflow:hidden;margin:14px 0 12px}
+  .mix-bar span{flex:1}
+  .ch-row{display:flex;flex-wrap:wrap;gap:7px}
+  .ch-chip{font-family:var(--mono);font-size:10.5px;padding:3px 9px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:#444;display:inline-flex;align-items:center;gap:6px}
+  .ch-chip i{width:7px;height:7px;border-radius:50%}
+
+  /* career */
+  .job{border-top:1px solid var(--line);padding:22px 0}
+  .job:last-child{border-bottom:1px solid var(--line)}
+  .job-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+  .job-co{font-size:18px;font-weight:700}
+  .job-when{font-family:var(--mono);font-size:11.5px;color:var(--grey-light)}
+  .job-role{font-size:13.5px;font-weight:600;color:var(--red)}
+  .job-hi{font-size:13.5px;color:#3a382f;margin-top:6px;max-width:780px}
+  .job-bullets{list-style:none;margin:9px 0 0;max-width:800px}
+  .job-bullets li{font-size:13.5px;color:#3a382f;padding:4px 0 4px 18px;position:relative}
+  .job-bullets li::before{content:"–";position:absolute;left:0;color:var(--red);font-weight:700}
+  .job-chips{margin-top:10px}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .skill-block{padding:26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .skill-block:nth-child(2n){border-right:none}
+  .skill-block:nth-last-child(-n+2){border-bottom:none}
+  .skill-block h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  .skill-block .chips{gap:7px}
+  .skill-block .chip{font-size:11.5px;padding:5px 10px}
+
+  footer{padding:54px 0 70px;border-top:2px solid var(--ink);scroll-margin-top:70px}
+  footer .eyebrow{margin-bottom:14px}
+  footer .fname{font-family:var(--display);font-size:30px;text-transform:uppercase;letter-spacing:.01em;margin-bottom:16px}
+  .fcontact{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:13px;margin-bottom:22px}
+  .fcontact a{color:var(--red);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .fcontact a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+  .fcontact a:hover{text-decoration:underline}
+  footer p{font-size:13px;color:var(--grey);max-width:640px}
+
+  @media(max-width:760px){
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .metric:nth-child(2n){border-right:none}
+    .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .fit-wrap{grid-template-columns:1fr}
+    .fit-list{border-right:none;border-bottom:2px solid var(--ink)}
+    .fit-detail{padding:24px 4px}
+    .ev{flex-direction:column;gap:3px}.ev-role{width:auto}
+    .fw-tab{min-width:128px}
+    .io{flex-direction:column;gap:12px}
+    .skills-grid{grid-template-columns:1fr}
+    .skill-block{border-right:none}
+    .skill-block:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .skill-block:last-child{border-bottom:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <img src="data:image/jpeg;base64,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" alt="New Balance" class="nb-logo">
+      <span class="nb-fallback">New Balance</span>
+    </div>
+    <div class="nav-links">
+      <a href="#sec-fit" class="active">Fit</a>
+      <a href="#sec-framework">Framework</a>
+      <a href="#sec-campaigns">Campaigns</a>
+      <a href="#sec-record">Record</a>
+      <a href="#sec-skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Candidate for · New Balance</div>
+    <h1>Mercedes<br>Mc<span class="red">Andrew</span></h1>
+    <div class="roleline">Global Marketing Manager — Made in USA · GTM Readiness</div>
+    <div class="contact">
+      <a href="mailto:mercedes22@mac.com">mercedes22@mac.com</a>
+      <a href="tel:9174762548">917.476.2548</a>
+      <a href="https://linkedin.com/in/mercedesmcandrew" target="_blank" rel="noopener">linkedin.com/in/mercedesmcandrew</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="metrics" id="metrics"></div>
+
+  <section class="section" id="sec-fit">
+    <div class="sec-head"><span class="sec-num">01</span><h2>GTM Fit</h2></div>
+    <p class="sec-sub">Pick an accountability on the left — the proof opens on the right.</p>
+    <div class="fit-wrap">
+      <div class="fit-list" id="fit-list"></div>
+      <div class="fit-detail" id="fit-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-framework">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Campaign Practice Framework</h2></div>
+    <p class="sec-sub">A documented, repeatable practice — six stages from intake to retrospective. Click a stage to reveal its activities, inputs, outputs, and tools.</p>
+    <div class="fw-tabs-wrap"><div class="fw-tabs" id="fw-tabs"></div></div>
+    <div class="fw-detail" id="fw-detail"></div>
+  </section>
+
+  <section class="section" id="sec-campaigns">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Integrated Campaigns</h2></div>
+    <p class="sec-sub">The channel mix behind the biggest launches. Each bar shows how many channels were coordinated into one moment.</p>
+    <div class="legend" id="legend"></div>
+    <div id="campaigns"></div>
+  </section>
+
+  <section class="section" id="sec-record">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Track Record</h2></div>
+    <p class="sec-sub">The real history, reframed around delivery and coordination.</p>
+    <div id="career"></div>
+  </section>
+
+  <section class="section" id="sec-skills">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Skills</h2></div>
+    <p class="sec-sub">The toolkit and the disciplines.</p>
+    <div class="skills-grid" id="skills"></div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <div class="fname">Mercedes McAndrew</div>
+    <div class="fcontact">
+      <a href="mailto:mercedes22@mac.com">mercedes22@mac.com</a>
+      <a href="tel:9174762548">917.476.2548</a>
+      <a href="https://linkedin.com/in/mercedesmcandrew" target="_blank" rel="noopener">linkedin.com/in/mercedesmcandrew</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const metrics = [
+  { value:"15+",  label:"Years in marketing", context:"Deep GTM & program-management expertise" },
+  { value:"$1.5B",label:"ACV impacted", context:"Salesforce event strategy, FY22" },
+  { value:"465K+",label:"Live viewers, one moment", context:"Dreamforce '19 keynote" },
+  { value:"60%",  label:"Share-of-voice lift", context:"Kustomer, 7 months post-divestiture" },
+  { value:"70–80%", label:"CAB insights converted to roadmap decisions", context:"AvidXchange closed-loop VoC engine" },
+  { value:"5%",   label:"Retention improvement", context:"AvidXchange closed-loop VoC engine" },
+  { value:"2000", label:"Sellers enabled globally", context:"Salesforce, 3 regions" },
+  { value:"$7M",  label:"ARR influenced", context:"Kustomer integrated launch" },
+];
+
+const jdMapping = [
+  { category:"End-to-End GTM Delivery",
+    jdText:"Own the end-to-end GTM process across two seasonal collections and one brand-led initiative per year — focused on ecomm and retail readiness.",
+    resumeHeadline:"Repeatedly owns multi-workstream launches end-to-end — sequencing collections of moments into one coordinated go-to-market.",
+    evidence:[
+      {role:"Kustomer",years:"2023–2024",detail:"Owned a coordinated GTM calendar sequencing 3 product launches plus a virtual summit and always-on community into one go-to-market."},
+      {role:"Salesforce",years:"2019–2021",detail:"Drove end-to-end delivery of the Dreamforce keynote + breakouts, aligning product, exec, and event teams to a fixed launch date."},
+      {role:"Intuit",years:"2026–Present",detail:"Building a 0-to-1 launch + always-on readiness calendar for a new product."},
+      {role:"Cannonball / Visa",years:"2024–2025",detail:"Ran end-to-end delivery across Visa Direct, Protect, and Commercial Solutions on seasonal cadences."},
+    ]},
+  { category:"Operational Point of Contact Across the Business",
+    jdText:"Primary operational contact between the Creative Director's team, global markets, PR, Social, Digital, Ecomm, Retail, wholesale, Product, Merch, Finance, and Legal.",
+    resumeHeadline:"The connective tissue across teams — aligns creative, product, sales, legal, and exec stakeholders into one coordinated execution.",
+    evidence:[
+      {role:"Cannonball / Visa",years:"2024–2025",detail:"Single point of contact unifying three Visa business lines into one cohesive narrative across content and partner channels."},
+      {role:"Salesforce",years:"2021",detail:"Coordinated 60+ contributors across product, exec, and event teams for advocacy programming (7,500+ viewers)."},
+      {role:"AvidXchange",years:"2025–2026",detail:"Built a closed-loop engine aligning Sales, Marketing, and Product on one shared narrative and message library."},
+      {role:"Salesforce",years:"2011–2022",detail:"Coordinated programs across AMER, EMEA, and APAC, enabling 2,000 sellers globally."},
+    ]},
+  { category:"360° Timeline & Process Management",
+    jdText:"Manage 360° timelines across the Creative Director's team and all partners so go-to-market deadlines are consistently met. Skilled in Asana.",
+    resumeHeadline:"Brings structure and pace to fast-moving creative environments — workback plans, dependency tracking, deadlines that hold.",
+    evidence:[
+      {role:"Practice framework",years:"All roles",detail:"Runs a documented 6-stage practice: intake → strategy → journey → channel → performance → retrospective."},
+      {role:"Kustomer",years:"2023–2024",detail:"Sequenced overlapping launches and multiple events into one master timeline with fixed go-live dates."},
+      {role:"Tooling",years:"All roles",detail:"Hands-on with Asana, Smartsheets, and Google Workspace for timelines, dependencies, and status."},
+      {role:"Salesforce",years:"2020",detail:"Pivoted an entire event timeline to virtual under deadline pressure without slipping the launch."},
+    ]},
+  { category:"Executional Integrity & Brand Consistency",
+    jdText:"Own alignment to the Made in USA Playbook, keeping a cohesive brand message accurate across every touchpoint and consistent across global markets.",
+    resumeHeadline:"Guards the brand message across every touchpoint — one playbook into consistent execution across teams and regions.",
+    evidence:[
+      {role:"Cannonball / Visa",years:"2024–2025",detail:"Built scalable frameworks and modular content keeping one cohesive narrative across business units."},
+      {role:"Salesforce",years:"2019",detail:"Held the 'Human-Centric Service' narrative consistent across keynote, breakouts, and theater sessions."},
+      {role:"Salesforce",years:"2011–2022",detail:"Maintained message consistency across AMER, EMEA, and APAC via shared enablement kits."},
+      {role:"AvidXchange",years:"2025–2026",detail:"Built a centralized message library enforcing one consistent narrative across teams."},
+    ]},
+  { category:"Tracking & Synthesizing Results for Leadership",
+    jdText:"Track, collect, and synthesize business unit results for senior management and the Creative Director; oversee budget reporting.",
+    resumeHeadline:"Turns scattered results into clear, decision-ready reporting for senior leaders and creative partners.",
+    evidence:[
+      {role:"AvidXchange",years:"2025–2026",detail:"Delivered 20 exec-level readouts and synthesized insights into roadmap and packaging decisions."},
+      {role:"Intuit",years:"2026–Present",detail:"Built an AI-powered pricing and messaging dashboard for leadership updates and readouts."},
+      {role:"Kustomer",years:"2023–2024",detail:"Built a KPI framework tying execution to revenue and reported launch performance to leadership."},
+      {role:"Salesforce",years:"2021–2022",detail:"Tracked and reported event-driven impact ($1.5B ACV, 26% YoY) to senior stakeholders."},
+    ]},
+  { category:"Low-Ego, Delivery-Focused Operator",
+    jdText:"Operate confidently in a premium creative environment without needing to own the vision; proactive, collaborative, flagging risks early.",
+    resumeHeadline:"Has repeatedly executed someone else's vision flawlessly — at her best as the reliable operator behind a creative or exec lead.",
+    evidence:[
+      {role:"Cannonball / Visa",years:"2024–2025",detail:"Engaged as the execution partner delivering client and creative direction — not setting it."},
+      {role:"Salesforce",years:"2019–2021",detail:"Delivered exec and creative keynote vision as the operator keeping teams on track."},
+      {role:"AvidXchange",years:"2025–2026",detail:"Reliable operational counterpart who flagged risk early and kept cross-team process on the rails."},
+    ]},
+  { category:"Asset Management (Widen) & Budget Stewardship",
+    jdText:"Own the Widen asset process — assets uploaded, named, distributed accurately and on schedule; oversee budget management.",
+    resumeHeadline:"Strong on centralized asset libraries and resource stewardship — Widen itself is a fast ramp, not a held skill.",
+    evidence:[
+      {role:"AvidXchange",years:"2025–2026",detail:"Built and maintained a centralized asset/message library distributed to Sales, Marketing, and Product on schedule."},
+      {role:"Salesforce",years:"2011–2022",detail:"Managed enablement kits and content assets distributed across three global regions."},
+      {role:"Tooling",years:"All roles",detail:"Hands-on with Adobe Creative Cloud; comfortable with naming conventions and version control."},
+    ]},
+  { category:"Premium / Fashion / Sneaker Cultural Fluency",
+    jdText:"Culturally fluent in premium fashion, luxury, and sneaker/streetwear; able to engage credibly with creative partners.",
+    resumeHeadline:"Premium-brand and high-craft execution instincts — fashion/sneaker fluency is the area to speak to directly in interview.",
+    evidence:[
+      {role:"Salesforce",years:"2019–2021",detail:"Operated at the top of premium brand environments where craft and detail were the differentiator."},
+      {role:"Cannonball / Visa",years:"2024–2025",detail:"Worked inside a creative agency alongside creative partners, honoring creative intent in execution."},
+      {role:"Cross-domain",years:"All roles",detail:"Detail-obsessed operator who believes details separate great from good."},
+    ]},
+];
+
+/* Campaign Practice Framework — copied from Baseten, brand tokens swapped to New Balance */
+const frameworkStages = [
+  { num:"01", name:"Intake & Prioritization", verb:"Evaluate",
+    summary:"Score and queue every request before a single brief is written. Not everything gets a campaign.",
+    activities:[
+      "Standardized intake form capturing objective, audience, and success definition",
+      "Scoring matrix: strategic fit × resource capacity × expected ROI × time sensitivity",
+      "Business sponsor alignment checkpoint before brief creation begins",
+      "Capacity mapping against current workload across all active programs"],
+    inputs:["Campaign request","Business objective","Audience hypothesis","Budget estimate"],
+    outputs:["Scored brief","Resource assignment","Timeline anchors"],
+    tools:["Intake template","Prioritization scorecard","Capacity view"],
+    gate:"Sponsor sign-off on the brief before strategy work begins — fast, but never skipped. Unscored requests do not proceed." },
+  { num:"02", name:"Strategy & Audience Planning", verb:"Define",
+    summary:"Define who we are reaching, what we want them to do, and exactly how we will measure success.",
+    activities:[
+      "ICP and persona mapping to segment and journey stage",
+      "Competitive positioning and Made in USA differentiator alignment",
+      "Campaign objective-setting with measurable, pre-agreed KPIs",
+      "Budget allocation across channels based on audience behavior data"],
+    inputs:["Approved brief","Audience insights","Prior campaign data"],
+    outputs:["Campaign strategy doc","Audience segment definition","Channel mix rationale","KPI targets"],
+    tools:["Audience matrix template","Campaign strategy canvas","New Balance audience library"],
+    gate:"Strategy reviewed before any content or channel work begins. No asset creation without an approved strategy doc." },
+  { num:"03", name:"Journey & Content Mapping", verb:"Map",
+    summary:"Assign the right content to every moment in the customer journey — no floating assets.",
+    activities:[
+      "Customer journey mapping from awareness through retention",
+      "Content gap analysis against audience needs at each stage",
+      "Asset brief development by stage, format, and channel",
+      "Messaging hierarchy aligned to the Made in USA Playbook"],
+    inputs:["Strategy doc","Content library audit","Persona journey stages"],
+    outputs:["Journey map + content matrix","Asset briefs by stage","Messaging guide","Production schedule"],
+    tools:["Journey map template","Content matrix","Asset brief framework"],
+    gate:"Journey map and messaging guide approved before production. All assets must trace to a specific journey stage." },
+  { num:"04", name:"Channel Orchestration", verb:"Activate",
+    summary:"Activate the right channels in the right sequence. Consistency and attribution are non-negotiable.",
+    activities:[
+      "Channel-specific execution briefs aligned to the journey map",
+      "Martech setup: marketing automation, CRM, and ABM platform configuration",
+      "UTM structure and campaign tagging for clean, consistent attribution",
+      "Cross-channel sequencing and timing coordination across all owners"],
+    inputs:["Approved assets","Channel mix rationale","CRM/MAP audience segments"],
+    outputs:["Live campaign","UTM/tagging structure","Activation checklist","Handoffs confirmed"],
+    tools:["Channel execution checklist","UTM naming convention","Marketing stack (Asana, Widen, Adobe CC)"],
+    gate:"Pre-launch QA completed. No channel goes live without confirmed tracking, correct targeting, and message consistency review." },
+  { num:"05", name:"Performance & Optimization", verb:"Optimize",
+    summary:"Measure, learn, and adjust in-flight — not just post-mortem. Optimization is a practice, not an afterthought.",
+    activities:[
+      "Weekly in-flight performance reviews against pre-set KPI targets",
+      "A/B test hypothesis tracking with documented outcomes",
+      "Mid-campaign optimization pivots with rationale logged for the practice",
+      "Attribution analysis to understand true channel contribution"],
+    inputs:["Live campaign data","KPI targets","Test hypotheses"],
+    outputs:["Weekly performance report","Optimization log","Attribution summary","Scale / pause recommendations"],
+    tools:["Standardized campaign dashboard","KPI scorecard","Test-and-learn log"],
+    gate:"All optimization decisions logged and communicated to stakeholders. No undocumented changes to live campaigns." },
+  { num:"06", name:"Retrospective & Knowledge Loop", verb:"Learn",
+    summary:"Close the loop. What worked becomes a standard. What didn't becomes a lesson. Both feed back into the practice.",
+    activities:[
+      "Campaign retrospective completed within 2 weeks of campaign end",
+      "Win/loss patterns documented in the practice knowledge library",
+      "Insights shared with the broader marketing team — no private learning",
+      "Playbook and template updates triggered by retro findings"],
+    inputs:["Final performance data","Team feedback","Stakeholder debrief"],
+    outputs:["Retro doc","Updated playbook / template","Team insight post","Input to next intake cycle"],
+    tools:["Retro template","Practice knowledge library","Shared marketing wiki"],
+    gate:"Retro completed and documented before campaign is archived. Undocumented learning is learning lost." },
+];
+
+const integratedCampaigns = [
+  { company:"Kustomer", period:"2023–2024", name:"Kustomer AI Relaunch",
+    outcome:"$7M ARR influenced · 60% SOV increase",
+    channels:[
+      {name:"AI Webinar",category:"digital"},{name:"AI Product Launch",category:"digital"},
+      {name:"AI/CX Virtual Summit",category:"digital"},{name:"Community",category:"community"},
+      {name:"Guerrilla Marketing",category:"offline"},{name:"Earned Media",category:"pr"},
+      {name:"Social Media",category:"digital"},{name:"Events",category:"events"} ] },
+  { company:"Kustomer, Part of Meta", period:"2022–2023", name:"Kustomer, Part of Meta, Market Awareness",
+    outcome:"50K+ prospects reached · $2M pipeline touched",
+    channels:[
+      {name:"Digital",category:"digital"},{name:"Audio",category:"offline"},
+      {name:"Print",category:"offline"},{name:"OOH",category:"offline"},
+      {name:"Community",category:"community"},{name:"Events",category:"events"} ] },
+  { company:"Cannonball / Visa", period:"2024–2025", name:"Visa B2B Integrated Program",
+    outcome:"Scalable modular framework across 3 business lines",
+    channels:[
+      {name:"SEO",category:"digital"},{name:"Paid Media",category:"digital"},
+      {name:"Events",category:"events"},{name:"Partner Amplification",category:"partner"},
+      {name:"Content Marketing",category:"content"} ] },
+  { company:"Salesforce", period:"2019–2021", name:"Dreamforce Service Cloud Program",
+    outcome:"465K+ live viewers · 7,500+ session views · $1.5B ACV",
+    channels:[
+      {name:"Keynote",category:"events"},{name:"Breakouts",category:"events"},
+      {name:"Virtual",category:"digital"},{name:"Community",category:"community"},
+      {name:"Sales Enablement",category:"content"},{name:"Events",category:"events"} ] },
+];
+const CH_COLORS = { digital:"#C8102E", events:"#2D6CA8", community:"#1F8A6F", offline:"#8A8780", pr:"#9A5BB0", partner:"#C77D2E", content:"#5C7A3A" };
+const CH_LABEL = { digital:"Digital", events:"Events", community:"Community", offline:"Offline", pr:"PR / Earned", partner:"Partner", content:"Content" };
+
+const career = [
+  { company:"Intuit", role:"Product Marketing Contractor", period:"Mar 2026 – Present",
+    bullets:[
+      "0-to-1 GTM and product-launch delivery for a new small-business finance product",
+      "Built an end-to-end launch plan plus an always-on readiness calendar",
+      "Built an AI-powered pricing and messaging dashboard to share in executive readouts"],
+    chips:["GTM delivery","Launch readiness","Cross-functional","Reporting"] },
+  { company:"AvidXchange", role:"Director of Product Marketing", period:"Mar 2025 – Feb 2026",
+    bullets:[
+      "Built a centralized asset/message library aligning Sales, Marketing, and Product",
+      "Delivered 20 executive-level strategic readouts",
+      "Launched a Customer Advisory Board from zero",
+      "Re-ignited analyst relations across Gartner, Forrester, IDC, and Info-Tech",
+      "Developed and executed G2 strategy, capturing 16 new customer reviews to elevate AvidXchange's positioning in the mid-market"],
+    chips:["Asset library","Cross-functional","Exec reporting","Customer programs"] },
+  { company:"Cannonball / Visa", role:"Consultant, Client Engagement Lead & Campaign Strategist", period:"Oct 2024 – Mar 2025",
+    bullets:[
+      "Delivered integrated B2B GTM across Visa Direct, Protect, and Commercial Solutions",
+      "Created strategic processes to unify messaging across business lines into a cohesive, one-Visa narrative",
+      "Built modular frameworks keeping one cohesive narrative across business lines",
+      "Ran executive event programs for Tier 1 conferences"],
+    chips:["GTM delivery","Creative coordination","Events","Brand consistency"] },
+  { company:"Kustomer", role:"Corporate Marketing Director", period:"May 2023 – Mar 2024",
+    bullets:[
+      "Led all product marketing; launched 3 new products including 2 AI advancements, defining positioning and GTM timing",
+      "Executed a multi-channel relaunch — AI-focused webinar influencing $7M in ARR, AI product launch, AI/CX Virtual Summit, community, and guerrilla marketing",
+      "Increased share of voice 60% within 7 months of the Meta divestiture through earned media, blogs, and social",
+      "Created and implemented a customer marketing and reference program, identifying impactful stories across industries",
+      "Built a KPI framework linking launch execution to revenue and adoption metrics"],
+    chips:["Product launches","Multi-channel relaunch","$7M ARR","60% SOV"] },
+  { company:"Meta", role:"Corporate Marketing Lead, Kustomer", period:"Oct 2022 – May 2023",
+    bullets:[
+      "Executed an integrated campaign across digital, audio, print, OOH, and community reaching 50K+ prospects and touching $2M in pipeline",
+      "Defined segmentation and GTM strategy to sharpen core audience targeting, impacting $2.6M in pipeline",
+      "Developed corporate event strategy for conferences and industry events to elevate brand and showcase product innovation",
+      "Managed PR/AR relationships through and after the Meta divestiture to maintain analyst and media credibility"],
+    chips:["Integrated campaign","Segmentation","$2.6M pipeline","Events"] },
+  { company:"Salesforce", role:"Senior Product Marketing Manager, Service Cloud", period:"2011 – 2022",
+    bullets:[
+      "Delivered the Dreamforce '19 keynote narrative — 3,500 in-person, 465K+ online",
+      "Coordinated 60+ contributors for 2021 advocacy programming (7,500+ viewers)",
+      "Built and scaled the Service Cloud Customer Advisory Board, inclusive of 120+ members, across AMER, EMEA, and APAC",
+      "Enabled 2,000 sellers globally",
+      "Pivoted to virtual under deadline, impacting $1.5B ACV in FY22 (26% YoY)"],
+    chips:["Global GTM","Timeline management","Cross-functional","Brand consistency"] },
+];
+
+const skills = [
+  { group:"Project & Asset Management", items:["Asana","Smartsheets","Google Workspace","Adobe Creative Cloud","Highspot"] },
+  { group:"Marketing & GTM Platforms", items:["Salesforce","HubSpot","Marketo","Sales enablement","Lifecycle / CRM","Analyst & PR relations"] },
+  { group:"AI & Competitive Intelligence", items:["Claude","ChatGPT","Gemini","Perplexity","Klue","Gong"] },
+  { group:"Core Competencies", items:["End-to-end GTM delivery","Cross-functional coordination","360° timeline management","Brand & message consistency","Budget stewardship","Reporting and analytics"] },
+];
+
+/* ── render ───────────────────────────────────────────────────── */
+const $ = (s)=>document.querySelector(s);
+const esc = (t)=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const chipsHtml = (arr,cls="")=>arr.map(x=>`<span class="chip ${cls}">${esc(x)}</span>`).join("");
+
+$("#metrics").innerHTML = metrics.map(m=>`
+  <div class="metric"><div class="val">${esc(m.value)}</div><div class="lab">${esc(m.label)}</div><div class="ctx">${esc(m.context)}</div></div>`).join("");
+
+$("#fit-list").innerHTML = jdMapping.map((j,i)=>`
+  <button class="fit-row${i===0?" active":""}" data-i="${i}">
+    <span class="idx">${String(i+1).padStart(2,"0")}</span>
+    <span class="cat">${esc(j.category)}</span>
+  </button>`).join("");
+function renderDetail(i){
+  const j = jdMapping[i];
+  $("#fit-detail").innerHTML = `
+    <div class="headline">${esc(j.resumeHeadline)}</div>
+    <div class="jdtext">${esc(j.jdText)}</div>
+    ${j.evidence.map(e=>`<div class="ev"><div class="ev-role"><b>${esc(e.role)}</b><span>${esc(e.years)}</span></div><div class="ev-detail">${esc(e.detail)}</div></div>`).join("")}`;
+}
+renderDetail(0);
+document.querySelectorAll(".fit-row").forEach(row=>{
+  row.addEventListener("click",()=>{
+    document.querySelectorAll(".fit-row").forEach(r=>r.classList.remove("active"));
+    row.classList.add("active"); renderDetail(+row.dataset.i);
+  });
+});
+
+$("#fw-tabs").innerHTML = frameworkStages.map((s,i)=>`
+  <button class="fw-tab${i===0?" active":""}" data-i="${i}">
+    <span class="tnum">${esc(s.num)}</span>
+    <span class="tname">${esc(s.name)}</span>
+    <span class="tverb">${esc(s.verb)}</span>
+  </button>`).join("");
+function renderStage(i){
+  const s = frameworkStages[i];
+  $("#fw-detail").innerHTML = `
+    <h3>${esc(s.name)} <span class="verb">${esc(s.verb)}</span></h3>
+    <p class="summ">${esc(s.summary)}</p>
+    <ul class="acts">${s.activities.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <div class="io">
+      <div class="io-group"><span class="io-lab">Inputs</span><div class="chips">${chipsHtml(s.inputs)}</div></div>
+      <div class="io-group"><span class="io-lab">Outputs</span><div class="chips">${chipsHtml(s.outputs)}</div></div>
+      <div class="io-group"><span class="io-lab">Tools</span><div class="chips">${chipsHtml(s.tools,"tool")}</div></div>
+    </div>`;
+}
+renderStage(0);
+document.querySelectorAll(".fw-tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".fw-tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active"); renderStage(+tab.dataset.i);
+  });
+});
+
+const usedCats = [...new Set(integratedCampaigns.flatMap(c=>c.channels.map(ch=>ch.category)))];
+$("#legend").innerHTML = usedCats.map(cat=>`<span><i style="background:${CH_COLORS[cat]}"></i>${esc(CH_LABEL[cat]||cat)}</span>`).join("");
+$("#campaigns").innerHTML = integratedCampaigns.map(c=>`
+  <div class="camp">
+    <div class="camp-top"><span class="camp-name">${esc(c.name)}</span><span class="camp-co">${esc(c.company)} · ${esc(c.period)} · ${c.channels.length} channels</span></div>
+    <div class="camp-out">${esc(c.outcome)}</div>
+    <div class="mix-bar">${c.channels.map(ch=>`<span style="background:${CH_COLORS[ch.category]||'#999'}"></span>`).join("")}</div>
+    <div class="ch-row">${c.channels.map(ch=>`<span class="ch-chip"><i style="background:${CH_COLORS[ch.category]||'#999'}"></i>${esc(ch.name)}</span>`).join("")}</div>
+  </div>`).join("");
+
+$("#career").innerHTML = career.map(c=>`
+  <div class="job"><div class="job-top"><span class="job-co">${esc(c.company)}</span><span class="job-when">${esc(c.period)}</span></div>
+    <div class="job-role">${esc(c.role)}</div>
+    <ul class="job-bullets">${c.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+    <div class="chips job-chips">${chipsHtml(c.chips)}</div></div>`).join("");
+
+$("#skills").innerHTML = skills.map(s=>`
+  <div class="skill-block"><h4>${esc(s.group)}</h4><div class="chips">${chipsHtml(s.items)}</div></div>`).join("");
+
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ navLinks.forEach(a=>a.classList.toggle("active", a.getAttribute("href")==="#"+en.target.id)); } });
+},{rootMargin:"-55px 0px -65% 0px", threshold:0});
+navLinks.map(a=>a.getAttribute("href").slice(1)).forEach(id=>{ const el=document.getElementById(id); if(el) obs.observe(el); });
+</script>
+</body>
+</html>
